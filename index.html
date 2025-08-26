@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EterAIde — résoudre, créer et automatiser en ligne</title>
+  <meta name="description" content="Dépannage, dev, contenus et IA — EterAIde aide particuliers, créateurs et TPE à distance. Rejoignez la bêta.">
+  <meta name="theme-color" content="#0B0D17" />
+  <link rel="canonical" href="https://YOUR-DOMAIN/" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/images/logo.png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/images/logo.png" />
+
+  <!-- Social (OG + Twitter) — remplace YOUR-DOMAIN par ton domaine -->
+  <meta property="og:title" content="EterAIde — votre allié en ligne" />
+  <meta property="og:description" content="Dépannage, dev, contenus et IA — un seul endroit, des résultats rapides." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://YOUR-DOMAIN/" />
+  <meta property="og:image" content="https://YOUR-DOMAIN/images/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://YOUR-DOMAIN/images/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Thèmes (light/dark) */
+    :root{
+      /* Light (fallback) */
+      --bg:#F8FAFF; --card:#FFFFFF; --text:#0F172A; --muted:#475569;
+      --primary:#6E58F5; --primary-600:#5b46f0; --accent:#00E5A8;
+      --border:#e8ecf5; --ring:rgba(110,88,245,.35); --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius-lg:12px; --radius-md:10px; --container:1200px;
+      --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+      color-scheme: light;
+    }
+    [data-theme="dark"]{
+      --bg:#0B0D17; --card:#101622; --text:#E5E7EB; --muted:#9AA4B2;
+      --border:#1e2636; --shadow:0 10px 30px rgba(0,0,0,.35);
+      --ring:rgba(110,88,245,.4);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased;
+    }
+    .container{max-width:var(--container); margin:0 auto; padding:0 var(--s5)}
+    header{position:sticky; top:0; background:rgba(11,13,23,.7); backdrop-filter: blur(10px); z-index:50; border-bottom:1px solid var(--border)}
+    [data-theme="light"] header{background:rgba(248,250,255,.8)}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:var(--s3); font-family:Sora, Inter, sans-serif; font-weight:700; letter-spacing:.2px}
+    .logo{width:32px; height:32px; border-radius:8px; box-shadow:var(--shadow); display:block; object-fit:contain}
+    .logo-dark{display:none}
+    [data-theme="dark"] .logo-light{display:none}
+    [data-theme="dark"] .logo-dark{display:block}
+    nav a{color:var(--muted); text-decoration:none; margin:0 var(--s4); font-weight:600}
+    nav a:hover{color:var(--text)}
+    .theme-toggle{border:1px solid var(--border); background:transparent; color:var(--text); border-radius:999px; padding:8px 12px; font-weight:600; cursor:pointer}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:var(--radius-md);
+      font-weight:600; text-decoration:none; transition:transform .06s ease, background .25s ease, box-shadow .25s ease, border-color .25s ease; cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{background:var(--primary); color:#fff; box-shadow:0 8px 20px rgba(110,88,245,.25); border:1px solid transparent}
+    .btn-primary:hover{background:var(--primary-600)}
+    .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--border)}
+    .btn-ghost:hover{border-color:#7a88a8}
+    .btn-link{background:transparent; color:var(--primary); border:none; padding:0}
+    .btn-sm{padding:8px 12px; font-size:.95rem}
+    .hero{position:relative; overflow:hidden}
+    .hero::before{
+      content:""; position:absolute; inset:-20% -10% auto -10%; height:520px; z-index:-1;
+      background:
+        radial-gradient(650px 260px at 20% 20%, rgba(110,88,245,.20), rgba(0,0,0,0)),
+        radial-gradient(500px 240px at 80% 0%, rgba(0,229,168,.16), rgba(0,0,0,0));
+      filter:saturate(115%); animation:float 16s ease-in-out infinite alternate;
+    }
+    @keyframes float { from{ transform:translateY(-8px)} to{ transform:translateY(8px)} }
+    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; font-size:.9rem; border-radius:999px; background:rgba(110,88,245,.12); color:#c7c2ff; border:1px solid var(--border)}
+    [data-theme="light"] .badge{background:#eef2ff; color:#4338ca}
+    h1{font-family:Sora, Inter, sans-serif; font-size:44px; line-height:1.1; letter-spacing:-.02em; margin: var(--s7) 0 var(--s5)}
+    p.lead{font-size:1.125rem; color:var(--muted); max-width:70ch}
+    .grid{display:grid; gap:var(--s5)}
+    .grid-2{grid-template-columns: repeat(2, minmax(0,1fr))}
+    .grid-3{grid-template-columns: repeat(3, minmax(0,1fr))}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--s6); box-shadow:var(--shadow)}
+    .card h3,.card h4{margin-top:0; font-family:Sora, Inter, sans-serif}
+    .service-icon{width:40px; height:40px; border-radius:10px; display:inline-flex; align-items:center; justify-content:center; background:rgba(110,88,245,.14); color:#cfc9ff; font-weight:700}
+    [data-theme="light"] .service-icon{background:#f2f5ff; color:#4f46e5}
+    .steps{counter-reset: step}
+    .step{display:flex; gap:var(--s5); align-items:flex-start}
+    .step-num{counter-increment: step; width:40px; height:40px; flex:0 0 40px; border-radius:999px; background:rgba(110,88,245,.14); color:#cfc9ff; display:grid; place-items:center; font-weight:700}
+    [data-theme="light"] .step-num{background:#eef2ff; color:#4338ca}
+    form .row{display:flex; gap:var(--s4); flex-wrap:wrap}
+    input[type="email"], input[type="text"], textarea, select{
+      appearance:none; width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:transparent;
+      color:var(--text); font-size:1rem; outline:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.03)
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, textarea:focus, select:focus{border-color:var(--primary); box-shadow:0 0 0 6px var(--ring)}
+    .hint{font-size:.9rem; color:var(--muted)}
+    details{border:1px solid var(--border); border-radius:10px; padding:var(--s4) var(--s5); background:transparent}
+    details+details{margin-top:var(--s4)}
+    summary{cursor:pointer; font-weight:600}
+    footer{border-top:1px solid var(--border); margin-top:var(--s8); padding: var(--s7) 0; font-size:.95rem}
+    .muted{color:var(--muted)}
+    .chips{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:transparent; color:var(--text); cursor:pointer; font-weight:600}
+    .chip.active{background:rgba(110,88,245,.16); border-color:var(--primary)}
+    /* Révélations au scroll */
+    .reveal{opacity:0; transform:translateY(16px)}
+    .reveal.visible{opacity:1; transform:none; transition:opacity .6s cubic-bezier(.2,.6,.2,1), transform .6s cubic-bezier(.2,.6,.2,1)}
+    /* Services: carte compacte */
+    .service-card{display:flex; flex-direction:column; gap:12px}
+    .service-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:auto}
+    .services-toolbar{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .search{flex:1; min-width:220px}
+    .search input{width:100%}
+    .count{font-weight:600; color:var(--muted)}
+    .hidden{display:none !important}
+    /* Modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; z-index:100}
+    .modal{width:min(720px, 92vw); background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:24px}
+    .modal header{position:relative; border:none; padding:0; background:transparent}
+    .modal .close{position:absolute; top:8px; right:8px; border:1px solid var(--border); background:transparent; color:var(--text); border-radius:10px; padding:6px 10px; cursor:pointer}
+    /* Responsive */
+    @media (max-width:1024px){
+      h1{font-size:38px}
+      .grid-3{grid-template-columns: repeat(2, minmax(0,1fr))}
+    }
+    @media (max-width:768px){
+      h1{font-size:32px}
+      .grid-2, .grid-3{grid-template-columns: 1fr}
+      nav .hide-sm{display:none}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .btn, input, textarea{transition:none}
+      .reveal{opacity:1 !important; transform:none !important}
+      .hero::before{animation:none}
+    }
+    /* accessibilité label caché */
+    .visually-hidden { position:absolute !important; height:1px; width:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; }
+  </style>
+
+  <script type="application/ld+json">
+  { "@context":"https://schema.org", "@type":"Organization", "name":"EterAIde", "url":"https://YOUR-DOMAIN/", "logo":"https://YOUR-DOMAIN/images/logo.png", "sameAs":[] }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="images/logo.png" alt="EterAIde" class="logo logo-light" width="32" height="32" decoding="async">
+        <img src="images/logo-white.png" alt="" class="logo logo-dark" width="32" height="32" decoding="async" aria-hidden="true">
+        <span>EterAIde</span>
+      </div>
+      <nav>
+        <a href="#services" class="hide-sm">Services</a>
+        <a href="#process" class="hide-sm">Process</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a href="#devis" class="hide-sm">Devis</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Passer en mode clair">☀️ Mode clair</button>
+        <a href="#waitlist" class="btn btn-primary">Rejoindre la bêta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container" style="padding: var(--s8) 0 var(--s7)">
+        <div class="badge reveal">Bêta privée ouverte</div>
+        <h1 class="reveal">EterAIde — votre allié en ligne pour résoudre, créer et automatiser.</h1>
+        <p class="lead reveal">Dépannage, dev, contenus et IA — un seul endroit, des résultats rapides. Rejoignez la liste d’attente pour accéder en avant‑première.</p>
+        <div class="reveal" style="margin-top: var(--s6); display:flex; gap:var(--s4); flex-wrap:wrap">
+          <a href="#waitlist" class="btn btn-primary">Rejoindre la liste d’attente</a>
+          <a href="#devis" class="btn btn-ghost">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container" style="padding: var(--s7) 0">
+      <div class="services-toolbar">
+        <div class="chips" role="tablist" aria-label="Filtres de services">
+          <button class="chip active" data-filter="all" role="tab" aria-selected="true">Tous <span id="allCount">(18)</span></button>
+          <button class="chip" data-filter="depannage" role="tab">Dépannage</button>
+          <button class="chip" data-filter="dev" role="tab">Dev & Automatisation</button>
+          <button class="chip" data-filter="creation" role="tab">Création & Contenu</button>
+          <button class="chip" data-filter="postprod" role="tab">Post‑prod</button>
+          <button class="chip" data-filter="langfile" role="tab">Langues & Fichiers</button>
+          <button class="chip" data-filter="market" role="tab">Marketing & Recherche</button>
+          <button class="chip" data-filter="support" role="tab">Support & Formation</button>
+          <button class="chip" data-filter="avance" role="tab">Avancé</button>
+        </div>
+        <div class="search">
+          <label for="serviceSearch" class="visually-hidden">Rechercher un service</label>
+          <input id="serviceSearch" type="text" placeholder="Rechercher un service (ex: montage, traduction, automate)">
+        </div>
+        <div class="count" id="countInfo">6 services affichés • 12 de plus</div>
+      </div>
+
+      <div id="servicesGrid" class="grid grid-3" style="margin-top: var(--s5)">
+        <!-- 18 cartes -->
+        <article class="card service-card reveal" data-category="depannage" data-tags="depannage,pc,mobile,reseau,logiciels" data-slug="depannage">
+          <div class="service-icon">🖥️</div>
+          <h4>Dépannage à distance</h4>
+          <p>PC, mobile, réseau, logiciels. Diagnostic et résolution pas à pas.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="depannage">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Dépannage à distance">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="dev" data-tags="dev,site web,scripts,apps,jeux" data-slug="dev-apps">
+          <div class="service-icon">💻</div>
+          <h4>Dév web, scripts, apps & jeux</h4>
+          <p>Landing pages, sites, scripts et apps mobiles 0→1.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="dev-apps">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Développement web/scripts/apps">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="creation" data-tags="generatif,images,logos,video,youtube,livres,paroles" data-slug="gen-crea">
+          <div class="service-icon">🎨</div>
+          <h4>Générations créatives (IA)</h4>
+          <p>Images, logos, scripts vidéo, livres courts, paroles.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="gen-crea">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Générations créatives IA">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="creation" data-tags="youtube,instagram,x,snapchat,spotify,contenu" data-slug="creator">
+          <div class="service-icon">🎥</div>
+          <h4>Créateur de contenus (YT/Insta/X/Snap/Spotify)</h4>
+          <p>Stratégie, scripts, miniatures, calendrier, UGC. (pas Facebook)</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="creator">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Création de contenus multi-plateformes">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="dev" data-tags="automatisation,zapier,make,n8n,rpa" data-slug="automation">
+          <div class="service-icon">⚙️</div>
+          <h4>Automatisation de tâches</h4>
+          <p>Zapier/Make/n8n, RPA léger, scrapers éthiques.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="automation">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Automatisation de tâches">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="support" data-tags="emails,powerpoint,word,excel,discord,bureautique" data-slug="office-gen">
+          <div class="service-icon">📄</div>
+          <h4>Générateur e‑mails, PPT, Word, Excel, Discord</h4>
+          <p>Modèles prêts à l’emploi + librairie de prompts.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="office-gen">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Générateur bureautique">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="support" data-tags="prompts,ia,agents" data-slug="prompts-ia">
+          <div class="service-icon">🤖</div>
+          <h4>Prompts IA sur mesure</h4>
+          <p>Prompts, agents et workflows adaptés à votre contexte.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="prompts-ia">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Prompts IA sur mesure">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="support" data-tags="tutoriels,audio,video,formation" data-slug="tutoriels">
+          <div class="service-icon">🎧</div>
+          <h4>Tutoriels audio/vidéo</h4>
+          <p>Guides pas‑à‑pas, voix off, scripts pédagogiques.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="tutoriels">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Tutoriels audio/vidéo">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="support" data-tags="analyse,probleme,plan d’action,diagnostic" data-slug="analyse">
+          <div class="service-icon">🧠</div>
+          <h4>Décorticage de problème</h4>
+          <p>Diagnostic rapide et plan d’action priorisé.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="analyse">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Décorticage de problème">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="langfile" data-tags="traduction,localisation,audio,texte" data-slug="traduction">
+          <div class="service-icon">🌍</div>
+          <h4>Traduction & localisation</h4>
+          <p>Texte + audio multilingue, sous‑titres, doublage.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="traduction">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Traduction & localisation">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="langfile" data-tags="conversion,mp3,wav,pdf,docx,formats" data-slug="conversion">
+          <div class="service-icon">🔄</div>
+          <h4>Conversion de formats</h4>
+          <p>Audio, vidéo, documents, sous‑titres (SRT/ASS).</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="conversion">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Conversion de formats">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="postprod" data-tags="retouche,photo,video,audio" data-slug="retouche">
+          <div class="service-icon">🖌️</div>
+          <h4>Retouche photo/vidéo/son</h4>
+          <p>Corrections, nettoyage bruit, étalonnage.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="retouche">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Retouche photo/vidéo/son">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="postprod" data-tags="montage,video,shorts,reels" data-slug="montage">
+          <div class="service-icon">✂️</div>
+          <h4>Montage vidéo</h4>
+          <p>Formats courts/longs, sous‑titres stylés, exports.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="montage">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Montage vidéo">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="market" data-tags="recherche,veille,benchmark,synthese" data-slug="recherche">
+          <div class="service-icon">🔎</div>
+          <h4>Recherche web & veille</h4>
+          <p>Synthèses sourcées, benchmarks, watchlist.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="recherche">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Recherche web & veille">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="market" data-tags="promotion,produit,reseaux sociaux,ads" data-slug="promotion">
+          <div class="service-icon">📣</div>
+          <h4>Promotion produit & social</h4>
+          <p>Pages de vente, scripts pub, UGC. (pas Facebook)</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="promotion">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Promotion produit & social">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="langfile" data-tags="support,multilingue,chat,email" data-slug="support-multi">
+          <div class="service-icon">💬</div>
+          <h4>Support client multilingue</h4>
+          <p>FR/EN/ES/DE… selon besoin, scripts et macros.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="support-multi">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Support client multilingue">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="avance" data-tags="video ia,musique ia,clips ia" data-slug="ia-video-music">
+          <div class="service-icon">🎼</div>
+          <h4>Génération IA avancée</h4>
+          <p>Vidéos, musiques et clips IA (selon éligibilité).</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="ia-video-music">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Génération IA avancée">Obtenir un devis</button>
+          </div>
+        </article>
+
+        <article class="card service-card reveal" data-category="postprod" data-tags="davinci,after effects,tracking,compositing" data-slug="postprod-avancee">
+          <div class="service-icon">🎛️</div>
+          <h4>Post‑prod avancée (DaVinci/AE)</h4>
+          <p>Tracking, compositing, templates animés.</p>
+          <div class="service-actions">
+            <button class="btn btn-ghost btn-sm" data-more="postprod-avancee">En savoir plus</button>
+            <button class="btn btn-primary btn-sm" data-quote="Post‑production avancée">Obtenir un devis</button>
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top: var(--s5); display:flex; justify-content:center">
+        <button id="toggleMore" class="btn btn-ghost">Afficher tout (12 de plus)</button>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="container" style="padding: var(--s7) 0">
+      <div class="card reveal">
+        <h3>Comment ça marche</h3>
+        <div class="steps" style="margin-top: var(--s5); display:grid; gap:var(--s5)">
+          <div class="step"><div class="step-num">1</div><div><strong>Brief en 2 minutes</strong><br/>Vous décrivez votre besoin ou choisissez un pack.</div></div>
+          <div class="step"><div class="step-num">2</div><div><strong>Estimation rapide</strong><br/>Devis clair, délais, options express si besoin.</div></div>
+          <div class="step"><div class="step-num">3</div><div><strong>Exécution + prévisualisations</strong><br/>Points d’étape, validations, versions.</div></div>
+          <div class="step"><div class="step-num">4</div><div><strong>Révisions incluses</strong><br/>Livraison finale, fichiers sources et guide.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVIS -->
+    <section id="devis" class="container" style="padding: var(--s7) 0">
+      <div class="card reveal">
+        <h3>Obtenir un devis</h3>
+        <p class="muted">Brief express — réponse sous 24h ouvrées.</p>
+        <form id="quoteForm" style="margin-top: var(--s4)">
+          <div class="row">
+            <div style="flex:1; min-width:240px">
+              <label for="qname">Nom</label>
+              <input id="qname" name="name" type="text" placeholder="Votre nom" required>
+            </div>
+            <div style="flex:1; min-width:240px">
+              <label for="qemail">E‑mail</label>
+              <input id="qemail" name="email" type="email" placeholder="vous@email.com" required>
+            </div>
+          </div>
+          <div class="row" style="margin-top: var(--s4)">
+            <div style="flex:1; min-width:240px">
+              <label for="qservice">Service</label>
+              <select id="qservice" name="service" required>
+                <option value="">Sélectionnez un service</option>
+                <option>Dépannage à distance</option>
+                <option>Développement web/scripts/apps</option>
+                <option>Générations créatives IA</option>
+                <option>Création de contenus multi-plateformes</option>
+                <option>Automatisation de tâches</option>
+                <option>Générateur bureautique</option>
+                <option>Prompts IA sur mesure</option>
+                <option>Tutoriels audio/vidéo</option>
+                <option>Décorticage de problème</option>
+                <option>Traduction & localisation</option>
+                <option>Conversion de formats</option>
+                <option>Retouche photo/vidéo/son</option>
+                <option>Montage vidéo</option>
+                <option>Recherche web & veille</option>
+                <option>Promotion produit & social</option>
+                <option>Support client multilingue</option>
+                <option>Génération IA avancée</option>
+                <option>Post‑production avancée</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: var(--s4)">
+            <label for="qdesc">Décrivez votre besoin</label>
+            <textarea id="qdesc" name="description" placeholder="Objectif, délais, budget indicatif…"></textarea>
+          </div>
+          <div style="margin-top: var(--s4); display:flex; gap:12px; align-items:center">
+            <button class="btn btn-primary" type="submit">Envoyer le brief</button>
+            <span id="quoteMsg" class="hint"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="waitlist" class="container" style="padding: var(--s7) 0">
+      <div class="card reveal">
+        <h3>Rejoindre la liste d’attente</h3>
+        <p class="muted">Accès en avant‑première + réduction de lancement. Aucun spam, 1–2 emails/mois.</p>
+        <form id="waitlistForm" style="margin-top: var(--s4)">
+          <div class="row">
+            <label for="email" class="visually-hidden">Votre e‑mail</label>
+            <input id="email" name="email" type="email" placeholder="votre@email.com" required>
+            <button class="btn btn-primary" type="submit">Je m’inscris</button>
+          </div>
+          <div class="hint" style="margin-top: var(--s3)">
+            <input type="checkbox" id="consent" required>
+            <label for="consent">J’accepte de recevoir des emails concernant EterAIde.</label>
+          </div>
+          <div id="waitlistMsg" class="hint" style="margin-top: var(--s3)"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container" style="padding: var(--s7) 0">
+      <h3 style="font-family:Sora, Inter, sans-serif; margin-bottom: var(--s5)" class="reveal">FAQ</h3>
+      <details class="reveal">
+        <summary>Quels sont les délais habituels ?</summary>
+        <p>La plupart des missions simples se livrent en 24–72h. Les projets plus complets (site vitrine, automatisations) sont estimés au cas par cas.</p>
+      </details>
+      <details class="reveal">
+        <summary>Comment se passe l’accès à distance ?</summary>
+        <p>Accès sécurisé (AnyDesk/TeamViewer) avec votre consentement, pas de stockage de mots de passe, accès révoqué en fin de session. Enregistrement possible sur demande.</p>
+      </details>
+      <details class="reveal">
+        <summary>Quels moyens de paiement acceptez‑vous ?</summary>
+        <p>Paiements Stripe (CB, Apple Pay, Google Pay). Acompte pour les projets, solde à la livraison.</p>
+      </details>
+      <details class="reveal">
+        <summary>Travaillez‑vous avec particuliers et pros ?</summary>
+        <p>Oui, particuliers, freelances, TPE/PME et créateurs.</p>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" style="padding: var(--s7) 0">
+      <div class="card reveal">
+        <h3>Contact</h3>
+        <p class="muted">Une question rapide ? Écrivez‑nous.</p>
+        <form id="contactForm" style="margin-top: var(--s4)">
+          <div class="row">
+            <div style="flex:1; min-width:240px">
+              <label for="cname">Nom</label>
+              <input id="cname" type="text" placeholder="Votre nom" required>
+            </div>
+            <div style="flex:1; min-width:240px">
+              <label for="cemail">E‑mail</label>
+              <input id="cemail" type="email" placeholder="vous@email.com" required>
+            </div>
+          </div>
+          <div style="margin-top: var(--s4)">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" placeholder="Votre message…"></textarea>
+          </div>
+          <div style="margin-top: var(--s4); display:flex; gap:12px; align-items:center">
+            <button class="btn btn-primary" type="submit">Envoyer</button>
+            <span id="contactMsg" class="hint"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- LEGAL -->
+    <section id="legal" class="container" style="padding: var(--s7) 0">
+      <div class="card reveal">
+        <h3>Mentions légales</h3>
+        <p class="muted">Ajoutez ici votre raison sociale, adresse, contact et responsable de publication.</p>
+      </div>
+      <div id="privacy" class="card reveal" style="margin-top: var(--s5)">
+        <h3>Politique de confidentialité</h3>
+        <p class="muted">Expliquez la collecte, l’usage et la conservation des données (RGPD), ainsi que les droits des utilisateurs.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; flex-wrap:wrap; gap:var(--s5); justify-content:space-between; align-items:center">
+      <div class="muted">© <span id="year"></span> EterAIde. Tous droits réservés.</div>
+      <div>
+        <a class="muted" href="#contact" style="margin-right: var(--s4)">Contact</a>
+        <a class="muted" href="#legal" style="margin-right: var(--s4)">Mentions légales</a>
+        <a class="muted" href="#privacy">Politique de confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL Service -->
+  <div class="modal-backdrop" id="serviceModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="serviceTitle" aria-describedby="serviceDesc">
+      <header>
+        <button class="close" id="closeModal" aria-label="Fermer">✕</button>
+      </header>
+      <h3 id="serviceTitle">Service</h3>
+      <p id="serviceDesc" class="muted">Détails du service.</p>
+      <ul id="serviceBullets" style="margin-top:8px; line-height:1.7"></ul>
+      <div style="margin-top: var(--s5); display:flex; gap:12px; flex-wrap:wrap">
+        <button class="btn btn-primary" id="modalQuoteBtn">Obtenir un devis</button>
+        <button class="btn btn-ghost" id="modalCloseBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // Thème (dark par défaut) + libellé du bouton = action possible
+  (function(){
+    const toggleBtn = document.getElementById('themeToggle');
+    const stored = localStorage.getItem('theme');
+    const defaultTheme = 'dark';
+    const initTheme = stored || defaultTheme;
+    setTheme(initTheme);
+
+    function setTheme(mode){
+      document.documentElement.setAttribute('data-theme', mode);
+      localStorage.setItem('theme', mode);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', mode==='dark' ? '#0B0D17' : '#F8FAFF');
+      const actionLabel = mode==='dark' ? '☀️ Mode clair' : '🌙 Mode sombre';
+      toggleBtn.textContent = actionLabel;
+      toggleBtn.setAttribute('aria-label', 'Passer en ' + (mode==='dark' ? 'mode clair' : 'mode sombre'));
+    }
+    toggleBtn.addEventListener('click', ()=>{
+      const next = document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+      setTheme(next);
+    });
+  })();
+
+  // Reveal on scroll
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      }
+    }, {threshold:0.15});
+    els.forEach(el=> io.observe(el));
+  })();
+
+  // Services: progressive disclosure, filtre, recherche, modal
+  (function(){
+    const grid = document.getElementById('servicesGrid');
+    const cards = Array.from(grid.querySelectorAll('.service-card'));
+    const toggleMore = document.getElementById('toggleMore');
+    const countInfo = document.getElementById('countInfo');
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const searchInput = document.getElementById('serviceSearch');
+    const allCount = document.getElementById('allCount');
+
+    // Afficher d'abord 6
+    let expanded = false;
+    const initialCount = 6;
+    allCount.textContent = '(' + cards.length + ')';
+
+    function applyVisibility(){
+      const q = searchInput.value.trim().toLowerCase();
+      const activeChip = chips.find(c=> c.classList.contains('active'));
+      const filter = activeChip ? activeChip.dataset.filter : 'all';
+      let visible = 0;
+
+      cards.forEach((card)=>{
+        const text = (card.textContent || '').toLowerCase();
+        const tags = (card.getAttribute('data-tags') || '').toLowerCase();
+        const category = card.getAttribute('data-category');
+        const matchFilter = (filter === 'all') || (category === filter);
+        const matchQuery = !q || text.includes(q) || tags.includes(q);
+        const pass = matchFilter && matchQuery;
+
+        if(!expanded){
+          const withinInitial = visible < initialCount;
+          card.classList.toggle('hidden', !(pass && withinInitial));
+          if(pass && withinInitial) visible++;
+        }else{
+          card.classList.toggle('hidden', !pass);
+          if(pass) visible++;
+        }
+      });
+
+      const left = Math.max(cards.length - visible, 0);
+      countInfo.textContent = visible + ' service' + (visible>1?'s':'') + ' affiché' + (visible>1?'s':'') + (left>0 ? ' • ' + left + ' de plus' : '');
+      toggleMore.classList.toggle('hidden', expanded || left===0);
+      toggleMore.textContent = 'Afficher tout (' + left + ' de plus)';
+    }
+
+    chips.forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        chips.forEach(c=>{ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+        chip.classList.add('active'); chip.setAttribute('aria-selected','true');
+        expanded = false; applyVisibility();
+      });
+    });
+    searchInput.addEventListener('input', ()=>{ expanded = false; applyVisibility(); });
+    toggleMore.addEventListener('click', ()=>{ expanded = true; applyVisibility(); });
+    applyVisibility();
+
+    // Modal
+    const modalMap = {
+      'depannage': { title:'Dépannage à distance', desc:'Assistance sécurisée sur PC, mobile, réseau et logiciels.', bullets:['Diagnostic en 10–30 min','Prise en main AnyDesk/TeamViewer','Rapport de fin de session','Conseils prévention'] },
+      'dev-apps': { title:'Dév web, scripts, apps & jeux', desc:'De l’idée au prototype puis au déploiement.', bullets:['Landing/SPA/Next.js','Apps mobiles légères','Scripts d’automatisation','Hébergement & analytics'] },
+      'gen-crea': { title:'Générations créatives (IA)', desc:'Visuels, logos, idées de vidéos, livres courts, paroles.', bullets:['Variations et itérations rapides','Fichiers source livrés','Guidelines d’usage IA','Licences claires'] },
+      'creator': { title:'Créateur de contenus multi‑plateformes', desc:'De la stratégie au montage court, titres et miniatures.', bullets:['Calendrier éditorial','A/B testing titres/miniatures','Templates réutilisables','Exports optimisés'] },
+      'automation': { title:'Automatisation de tâches', desc:'Zapier/Make/n8n, RPA léger et intégrations API.', bullets:['Cartographie du flux','MVP en 48–72h','Logs & alerting','Doc de prise en main'] },
+      'office-gen': { title:'Générateur bureautique', desc:'E‑mails, PPT, Docs, Sheets, serveurs Discord.', bullets:['10+ modèles prêts à l’emploi','Prompts personnalisés','Charte & ton adaptés','Export et partage'] },
+      'prompts-ia': { title:'Prompts IA sur mesure', desc:'Prompts et agents adaptés à vos cas réels.', bullets:['Ateliers d’alignement','Prompts testés et versionnés','Exemples et anti‑patterns','Guide d’usage'] },
+      'tutoriels': { title:'Tutoriels audio/vidéo', desc:'Formations claires, concises et actionnables.', bullets:['Script + capture écran','Voix off/TTS','Sous‑titres','Livrables SCORM (option)'] },
+      'analyse': { title:'Décorticage de problème', desc:'Analyse, hypothèses et plan d’action priorisé.', bullets:['Objectifs SMART','Quick wins 24–72h','Risques & garde‑fous','Roadmap 0→1'] },
+      'traduction': { title:'Traduction & localisation', desc:'Texte, interface et audio multilingue.', bullets:['Glossaire & ton de marque','Vérifications humaines','Sous‑titres SRT/ASS','Doublage TTS humain‑like'] },
+      'conversion': { title:'Conversion de formats', desc:'Audio, vidéo, documents, sous‑titres.', bullets:['Batch processing','Normalisation audio','OCR si besoin','Exports propres'] },
+      'retouche': { title:'Retouche photo/vidéo/son', desc:'Nettoyage, corrections et étalonnage.', bullets:['Denoise et de‑reverb','Color grading de base','Retouches rapides','Avant/Après'] },
+      'montage': { title:'Montage vidéo', desc:'Cuts, transitions, sous‑titres stylés.', bullets:['Shorts/Reels/TikTok','Formats 9:16/1:1/16:9','Musique et mixage','Templates réutilisables'] },
+      'recherche': { title:'Recherche web & veille', desc:'Synthèses sourcées et benchmarks.', bullets:['Sources citées','Tableaux comparatifs','Reco actionnables','Watchlist'] },
+      'promotion': { title:'Promotion produit & social', desc:'Scripts, pages et contenus de lancement.', bullets:['Positionnement','Hooks et angles','Kit UGC','Plan de diffusion'] },
+      'support-multi': { title:'Support client multilingue', desc:'Chat/e‑mail FR/EN/ES/DE…', bullets:['Macros multilingues','SLA & escalade','Tonalité de marque','Rapports mensuels'] },
+      'ia-video-music': { title:'Génération IA avancée', desc:'Vidéos, musiques et clips (si éligible).', bullets:['Consentements requis','Brief créatif','Itérations rapides','Sorties haute qualité'] },
+      'postprod-avancee': { title:'Post‑prod avancée (DaVinci/AE)', desc:'Tracking, compositing et templates animés.', bullets:['Mocha/Camera tracking','Expressions AE','Pack templates','Rendus optimisés'] }
+    };
+
+    const backdrop = document.getElementById('serviceModalBackdrop');
+    const closeModal = document.getElementById('closeModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const titleEl = document.getElementById('serviceTitle');
+    const descEl = document.getElementById('serviceDesc');
+    const bulletsEl = document.getElementById('serviceBullets');
+    const modalQuoteBtn = document.getElementById('modalQuoteBtn');
+
+    function openModal(slug){
+      const d = modalMap[slug];
+      if(!d) return;
+      titleEl.textContent = d.title;
+      descEl.textContent = d.desc;
+      bulletsEl.innerHTML = '';
+      d.bullets.forEach(b => {
+        const li = document.createElement('li'); li.textContent = b; bulletsEl.appendChild(li);
+      });
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      modalQuoteBtn.focus();
+    }
+    function close(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', (e)=>{
+      const moreBtn = e.target.closest('[data-more]');
+      const quoteBtn = e.target.closest('[data-quote]');
+      if(moreBtn) { openModal(moreBtn.getAttribute('data-more')); }
+      if(quoteBtn) {
+        // pré-remplir le devis + scroll
+        const v = quoteBtn.getAttribute('data-quote');
+        const sel = document.getElementById('qservice');
+        [...sel.options].forEach(o => { if(o.textContent === v || o.textContent.includes(v.split(' ')[0])) sel.value = o.textContent; });
+        document.querySelector('#devis').scrollIntoView({behavior:'smooth'});
+      }
+    });
+    backdrop.addEventListener('click', (e)=>{ if(e.target === backdrop) close(); });
+    closeModal.addEventListener('click', close);
+    modalCloseBtn.addEventListener('click', close);
+    modalQuoteBtn.addEventListener('click', ()=>{
+      const sel = document.getElementById('qservice');
+      const t = titleEl.textContent.trim();
+      [...sel.options].forEach(o => { if(o.textContent.includes(t.split(' ')[0])) sel.value = o.textContent; });
+      document.querySelector('#devis').scrollIntoView({behavior:'smooth'});
+      close();
+    });
+  })();
+
+  // Forms: succès simulé (attente + contact) et Gmail pour Devis
+  (function(){
+    function fakeSubmit(form, msgEl, okText){
+      if(!form) return;
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        Array.from(form.querySelectorAll('button, input, textarea, select')).forEach(el=> el.disabled = true);
+        setTimeout(()=>{
+          if(msgEl) { msgEl.textContent = okText; }
+          form.reset();
+          Array.from(form.querySelectorAll('button, input, textarea, select')).forEach(el=> el.disabled = false);
+        }, 600);
+      });
+    }
+
+    // Attente et Contact: on simule
+    fakeSubmit(document.getElementById('waitlistForm'), document.getElementById('waitlistMsg'), 'Merci, c’est noté ! 🎉');
+    fakeSubmit(document.getElementById('contactForm'), document.getElementById('contactMsg'), 'Message bien reçu, merci !');
+
+    // Devis: ouverture Gmail prérempli
+    const quoteForm = document.getElementById('quoteForm');
+    if(quoteForm){
+      quoteForm.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = (document.getElementById('qname')?.value || '').trim();
+        const email = (document.getElementById('qemail')?.value || '').trim();
+        const service = (document.getElementById('qservice')?.value || '').trim();
+        const desc = (document.getElementById('qdesc')?.value || '').trim();
+
+        const to = 'teilhetesteban7@gmail.com';
+        const subject = `Devis EterAIde — ${service || 'Service non spécifié'}`;
+        const body =
+`Nom: ${name}
+Email: ${email}
+Service: ${service}
+
+Description:
+${desc}
+
+—
+Envoyé depuis EterAIde`;
+
+        const gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const mailtoURL = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        // Ouvre Gmail; fallback mailto si pop-up bloquée ou si l'utilisateur n'utilise pas Gmail
+        const w = window.open(gmailURL, '_blank', 'noopener');
+        if(!w) { window.location.href = gmailURL; }
+        // Message utilisateur
+        const msg = document.getElementById('quoteMsg');
+        if(msg){ msg.textContent = 'Ouverture de Gmail… si rien ne s’ouvre, cliquez ici: '; 
+          const a = document.createElement('a'); a.href = mailtoURL; a.textContent = 'ouvrir dans votre client e‑mail'; a.style.color = 'var(--primary)';
+          a.style.marginLeft = '6px'; msg.appendChild(a);
+        }
+      });
+    }
+  })();
+
+  // Utilitaires
+  document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
